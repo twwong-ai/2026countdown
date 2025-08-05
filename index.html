@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resizable Countdown Widget</title>
+    <style>
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffffff;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&display=swap');
+        
+        .countdown-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 10px;
+            box-sizing: border-box;
+            width: 100%; /* Full width by default */
+            max-width: 600px; /* Limit the widget's width */
+            height: auto;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            background-color: #f9f9f9;
+        }
+        .time-unit {
+            text-align: center;
+            flex: 1; /* Allow flexible resizing */
+        }
+        .unit {
+            font-size: clamp(1.5rem, 4vw, 4rem); /* Responsive font size */
+            font-weight: 400;
+            color: #333;
+        }
+        .label {
+            font-size: clamp(0.8rem, 1.5vw, 1rem); /* Responsive font size */
+            color: #555;
+            margin-top: 5px;
+            text-transform: none;
+        }
+        .divider {
+            height: 50px;
+            width: 2px;
+            background-color: #ccc;
+        }
+
+        /* Prevent overflow and maintain responsiveness */
+        @media (max-width: 500px) {
+            .countdown-container {
+                flex-direction: column; /* Stack vertically on small screens */
+                gap: 10px;
+            }
+            .divider {
+                display: none; /* Hide dividers on small screens */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="countdown-container">
+        <div class="time-unit">
+            <div id="months" class="unit">00</div>
+            <div class="label">Months</div>
+        </div>
+        <div class="divider"></div>
+        <div class="time-unit">
+            <div id="days" class="unit">00</div>
+            <div class="label">Days</div>
+        </div>
+        <div class="divider"></div>
+        <div class="time-unit">
+            <div id="hours" class="unit">00</div>
+            <div class="label">Hours</div>
+        </div>
+        <div class="divider"></div>
+        <div class="time-unit">
+            <div id="minutes" class="unit">00</div>
+            <div class="label">Minutes</div>
+        </div>
+        <div class="divider"></div>
+        <div class="time-unit">
+            <div id="seconds" class="unit">00</div>
+            <div class="label">Seconds</div>
+        </div>
+    </div>
+    <script>
+        function startCountdown(targetDate) {
+            const countdown = () => {
+                const now = new Date();
+                const timeLeft = targetDate - now;
+
+                if (timeLeft > 0) {
+                    const totalDays = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                    const months = Math.floor(totalDays / 30); // Approximation for months
+                    const days = totalDays % 30; // Remaining days after months
+                    const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+                    document.getElementById("months").textContent = String(months).padStart(2, '0');
+                    document.getElementById("days").textContent = String(days).padStart(2, '0');
+                    document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+                    document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+                    document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+                } else {
+                    clearInterval(interval);
+                    document.querySelector(".countdown-container").innerHTML = "<h1>Happy New Year 2026!</h1>";
+                }
+            };
+
+            const interval = setInterval(countdown, 1000);
+            countdown(); // Initial call to avoid 1-second delay
+        }
+
+        // Set target date to January 1, 2026
+        const targetDate = new Date("2026-01-01T00:00:00");
+        startCountdown(targetDate);
+    </script>
+
+
+</body></html>
